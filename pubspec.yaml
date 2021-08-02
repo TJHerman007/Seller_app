@@ -26,6 +26,8 @@ dependencies:
   flutter_screenutil: ^5.0.0+2
   splashscreen:
   http: ^0.13.3
+  otp_text_field: ^1.1.1
+  shared_preferences: ^2.0.6
   
   
 
