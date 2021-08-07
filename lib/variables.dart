@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'; //no need of materia.dart
 import 'package:shared_preferences/shared_preferences.dart';
 
 final primaryColor = Color(0xfffa4248);
