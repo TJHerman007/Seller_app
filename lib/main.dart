@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'screens/login/login.dart';
 import 'screens/home/home.dart';
 import 'package:splashscreen/splashscreen.dart';
@@ -7,6 +8,7 @@ import 'utils/shared_preferences.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import './landing_screen.dart';
 import 'screens/apply/holdingScreen.dart';
+import 'screens/main_screen.dart';
 
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -24,13 +26,13 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   bool userLoggedIn = false;
-  bool is_verified = true;
+  bool isVerified = true;
 
   checkVerificationStatus() async {
-    var check_id = await MySharedPreferences.instance.containsKey('id');
-    if (check_id != false) {
-      var user_id = await MySharedPreferences.instance.getStringValue('id');
-      final response = await http.get(Uri.parse(baseURL + '/business/$user_id'),
+    var checkId = await MySharedPreferences.instance.containsKey('id');
+    if (checkId != false) {
+      var userId = await MySharedPreferences.instance.getStringValue('id');
+      final response = await http.get(Uri.parse(baseURL + '/business/$userId'),
           headers: <String, String>{
             'Content-Type': 'application/json; charset=UTF-8',
           });
@@ -38,7 +40,7 @@ class _MyAppState extends State<MyApp> {
         final temp = jsonDecode(response.body);
         print(temp);
         setState(() {
-          is_verified = temp['data']['is_verified'];
+          isVerified = temp['data']['is_verified'];
         });
         return;
       } else {
@@ -67,8 +69,9 @@ class _MyAppState extends State<MyApp> {
           builder: () => new SplashScreen(
               seconds: 2,
               navigateAfterSeconds: (userLoggedIn
-                  ? HomeScreen()
-                  : is_verified
+                  // ? HomeScreen()
+                  ? MainScreen()
+                  : isVerified
                       ? LandingScreen()
                       : HoldingScreen()),
               image: new Image.asset('assets/images/komavo_secondary.png'),

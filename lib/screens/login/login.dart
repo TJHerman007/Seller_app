@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
+// ignore: import_of_legacy_library_into_null_safe
 import 'package:flutter_icons/flutter_icons.dart';
-import 'package:komavo_seller/screens/home/home.dart';
 import 'package:komavo_seller/utils/buttons.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import './api.dart';
-import './collectName.dart';
 import '../../utils/variables.dart';
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/style.dart';
-import '../../utils/shared_preferences.dart';
+import '../main_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -53,39 +53,32 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _verifyOTP(otp) async {
-    if (await apiVerifyOTP(otp, _phone) == 'homeScreen') {
-      Navigator.pushReplacement(
-          context, MaterialPageRoute(builder: (context) => HomeScreen()));
-    } else {
-      Navigator.pushReplacement(
-          context, MaterialPageRoute(builder: (context) => CollectName()));
-    }
+    await apiVerifyOTP(otp, _phone);
+    Navigator.pushReplacement(context, CupertinoPageRoute(builder: (context) => MainScreen()));
   }
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      child: Scaffold(
-        backgroundColor: primaryColor,
-        body: SingleChildScrollView(
-          child: Container(
-            alignment: Alignment.center,
-            child: Column(
-              children: [
-                SizedBox(height: 300),
-                Container(
-                    child: Image.asset('assets/images/komavo_secondary.png',
-                        width: 300)),
-                SizedBox(height: 30),
-                Container(
-                  child: (_otpSent
-                      ? VerifyOtp(verifyOTP: _verifyOTP)
-                      : CollectOtp(
-                          update: _update,
-                        )),
-                )
-              ],
-            ),
+    return Scaffold(
+      backgroundColor: primaryColor,
+      body: SingleChildScrollView(
+        child: Container(
+          alignment: Alignment.center,
+          child: Column(
+            children: [
+              SizedBox(height: 300),
+              Container(
+                  child: Image.asset('assets/images/komavo_secondary.png',
+                      width: 300)),
+              SizedBox(height: 30),
+              Container(
+                child: (_otpSent
+                    ? VerifyOtp(verifyOTP: _verifyOTP)
+                    : CollectOtp(
+                        update: _update,
+                      )),
+              )
+            ],
           ),
         ),
       ),

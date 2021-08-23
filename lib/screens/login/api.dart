@@ -53,12 +53,7 @@ verifyOTP(otp, phone) async {
           .setStringValue('phone', temp['data']['phone'].toString());
       MySharedPreferences.instance.setBooleanValue('loggedIn', true);
     }
-    if (temp['data']['first_name'] == null &&
-        temp['data']['last_name'] == null) {
-      return 'collectName';
-    } else {
-      return 'homeScreen';
-    }
+    return true;
     // return Album.fromJson(jsonDecode(response.body));
   } else {
     throw Exception('Failed to load album');
@@ -67,27 +62,4 @@ verifyOTP(otp, phone) async {
 
 apiVerifyOTP(otp, phone) async {
   return await verifyOTP(otp, phone);
-}
-
-apiUpdateName(firstName, lastName) async {
-  var userId = await MySharedPreferences.instance.getIntegerValue('id');
-  final response = await http.post(
-    Uri.parse(baseURL + '/business'),
-    headers: <String, String>{
-      'Content-Type': 'application/json; charset=UTF-8',
-    },
-    body: jsonEncode(
-        {'id': userId, 'first_name': firstName, 'last_name': lastName}),
-  );
-
-  if (response.statusCode == 200) {
-    final temp = jsonDecode(response.body);
-    print(temp);
-    if (temp['status_code'] == 200) {
-      MySharedPreferences.instance.setStringValue('first_name', firstName);
-      MySharedPreferences.instance.setStringValue('last_name', lastName);
-    }
-  } else {
-    throw Exception('Failed to update Names');
-  }
 }
