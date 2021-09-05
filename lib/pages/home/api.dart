@@ -6,7 +6,7 @@ import '../../utils/shared_preferences.dart';
 Future<SelfDetails> fetchStoreDetails() async {
   var userId = await MySharedPreferences.instance.getStringValue('id');
   final response = await http
-      .get(Uri.parse(baseURL + '/business/$userId'), headers: <String, String>{
+      .get(Uri.parse(baseURL + '/business/detail/$userId'), headers: <String, String>{
     'Content-Type': 'application/json; charset=UTF-8',
   });
   if (response.statusCode == 200) {

@@ -1,33 +1,33 @@
-// @dart=2.9
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter_icons/flutter_icons.dart';
 import 'package:komavo_seller/utils/buttons.dart';
-import '../../utils/variables.dart';
-import '../../screens/screen2.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:http/http.dart' as http;
+
+import '../../utils/variables.dart';
+import '../../utils/providers.dart';
+import '../../screens/screen2.dart';
 import '../../utils/shared_preferences.dart';
 import 'add_menu_item.dart';
+import 'api.dart';
 
 class MenuPage extends StatefulWidget {
-  final Function onAddMenuItem;
-  MenuPage({Key key, this.onAddMenuItem}) : super(key: key);
+  final onAddMenuItem;
+  MenuPage({Key? key, required this.onAddMenuItem}) : super(key: key);
 
   @override
   _MenuPageState createState() => _MenuPageState();
 }
 
 class _MenuPageState extends State<MenuPage> {
-  Future<List<dynamic>> fetchMenuItem() async {
-    var userId = await MySharedPreferences.instance.getStringValue('id');
-    var response =
-        await http.get(Uri.parse(baseURL + '/business/menu/$userId'));
-    print(json.decode(response.body));
-    return json.decode(response.body)['data'];
-  }
-
   String _image(dynamic menuItem) {
+    if (menuItem['image'] == null) {
+      return '';
+    }
     return menuItem['image'];
   }
 
@@ -35,84 +35,181 @@ class _MenuPageState extends State<MenuPage> {
     return menuItem['name'];
   }
 
+  String _section(dynamic menuItem) {
+    if (menuItem['section'] == null) {
+      return '';
+    }
+    return menuItem['section'];
+  }
+
+  String _price(dynamic menuItem) {
+    return menuItem['price'].toString();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Provider<MenuProvider>(
+      create: (_) => MenuProvider(),
+      builder: (context, _) {
+        return Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(30),
-              bottomRight: Radius.circular(30)),
-          color: Color(0xffeeeeee),
+              bottomLeft: Radius.circular(30), bottomRight: Radius.circular(30)),
+          color: darkBGColor,
           boxShadow: [
             new BoxShadow(
               color: Colors.black,
               offset: Offset(0, 2),
-              blurRadius: 20.0,
+              blurRadius: 15.0,
             )
           ],
         ),
-        height: double.infinity,
         width: double.infinity,
         margin: EdgeInsets.only(bottom: 20),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           SizedBox(height: 50),
           Container(
-            padding: EdgeInsets.all(30),
+            padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30),
             child: Row(
               children: [
                 Text('Menu',
-                    style:
-                        TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
+                    style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: lightText)),
                 Spacer(),
-                CustomButton(buttonText: 'Add item', type: 'primary', callback: widget.onAddMenuItem, icon: Icon(Feather.plus))
-                // Icon(Feather.plus)
+                CustomButton(
+                    buttonText: 'Add item',
+                    type: 'primary',
+                    callback: widget.onAddMenuItem,
+                    icon: Icon(Feather.plus))
               ],
             ),
           ),
-          // ElevatedButton(
-          //   onPressed: widget.onNext,
-          //   child: Text('Go to next screen'),
-          // ),
-          SingleChildScrollView(
+          Expanded(
             child: FutureBuilder<List<dynamic>>(
                 future: fetchMenuItem(),
                 builder: (BuildContext context, AsyncSnapshot snapshot) {
-                  if (snapshot.data.length == 0) {
-                    return Container(
-                        margin: EdgeInsets.only(top: 200),
-                        child: Column(
-                          children: [
-                            Image.asset('assets/images/no-menu-item.png', width: 200),
-                            Container(
-                              padding: EdgeInsets.symmetric(horizontal: 80, vertical: 20),
-                              child: Center(
-                                child: Text('No menu items... yet! Try adding items by pressing the below button or on the right corner', 
-                                textAlign: TextAlign.center,
-                                style: TextStyle(fontSize: 25)
+                  if (snapshot.hasData) {
+                    if (snapshot.data.length == 0) {
+                      return Container(
+                          margin: EdgeInsets.only(top: 200),
+                          child: Column(
+                            children: [
+                              Image.asset('assets/images/no-menu.png',
+                                  width: 200),
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 80, vertical: 20),
+                                child: Center(
+                                  child: Text(
+                                      'No menu items... yet! Try adding items by pressing the below button',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(fontSize: 25)),
                                 ),
                               ),
-                            ),
-                            Center(
-                              child: CustomButton(buttonText: 'Add menu item', type: 'primary', callback: widget.onAddMenuItem, icon: Icon(Feather.plus)),
-                            )
-                          ],
-                        ));
-                  }
-                  if (snapshot.hasData) {
+                              Center(
+                                child: CustomButton(
+                                    buttonText: 'Add menu item',
+                                    type: 'primary',
+                                    callback: widget.onAddMenuItem,
+                                    icon: Icon(Feather.plus)),
+                              )
+                            ],
+                          ));
+                    }
                     return ListView.builder(
-                        padding: EdgeInsets.all(10),
+                        physics: BouncingScrollPhysics(),
+                        scrollDirection: Axis.vertical,
+                        padding: EdgeInsets.all(30),
+                        itemCount: snapshot.data.length,
                         itemBuilder: (BuildContext context, int index) {
-                          return Card(
-                            child: Text(_name(snapshot.data[index])),
+                          return Container(
+                            margin: EdgeInsets.only(bottom: 20),
+                            padding: EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(Radius.circular(10)),
+                              // color: Color(0xffeeeeee),
+                              color: Color(0xff222222),
+                              boxShadow: [
+                                new BoxShadow(
+                                  color: Colors.black,
+                                  offset: Offset(0, 2),
+                                  blurRadius: 10.0,
+                                )
+                              ],
+                            ),
+                            child: Row(
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  child: SizedBox(
+                                    width: 100,
+                                    height: 100,
+                                    child: _image(snapshot.data[index]) != ''
+                                        ? Image.network(
+                                            '$s3_prefix${_image(snapshot.data[index])}')
+                                        : Image.asset(
+                                            'assets/images/item-placeholder.png'),
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 100,
+                                  child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 20, vertical: 10),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(_name(snapshot.data[index]),
+                                              style: TextStyle(
+                                                  fontSize: 17,
+                                                  color: lightText)),
+                                          _section(snapshot.data[index]) != ''
+                                              ? MenuSectionBadge(
+                                                  badgeText: _section(
+                                                      snapshot.data[index]))
+                                              : Container(),
+                                          SizedBox(height: 7),
+                                          Text(
+                                            '\u{20B9} ${_price(snapshot.data[index])}',
+                                            style: TextStyle(
+                                                fontSize: 25, color: lightText),
+                                          )
+                                        ],
+                                      )),
+                                )
+                              ],
+                            ),
                           );
                         });
-                  } else {
-                    return Center(
-                      child: CircularProgressIndicator(),
-                    );
                   }
+                  return Container();
                 }),
           ),
-        ]));
+        ]),
+      );
+      });
+  }
+}
+
+class MenuSectionBadge extends StatelessWidget {
+  final badgeText;
+
+  MenuSectionBadge({Key? key, required this.badgeText}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        margin: EdgeInsets.only(top: 5),
+        padding: EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(10)),
+            color: primaryColor),
+        child: Text(
+          badgeText,
+          style: TextStyle(color: Colors.white),
+        ));
   }
 }

@@ -8,18 +8,19 @@ import '../utils/variables.dart';
 import '../pages/home_page.dart';
 import '../pages/profile_page.dart';
 import '../pages/menu/menu_page.dart';
-import 'home/home.dart';
-
-
+import '../pages/home/home.dart';
+import '../pages/orders/orders.dart';
 import '../pages/menu/add_menu_item.dart';
 
 class MainScreen extends StatefulWidget {
+  int selectedIndex;
+  MainScreen({Key? key, required this.selectedIndex}) : super(key: key);
   @override
   _MainScreenState createState() => _MainScreenState();
 }
 
 class _MainScreenState extends State<MainScreen> {
-  int _selectedIndex = 0;
+  // int selectedIndex = 0;
 
   List<GlobalKey<NavigatorState>> _navigatorKeys = [
     GlobalKey<NavigatorState>(),
@@ -32,7 +33,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        final isFirstRouteInCurrentTab = await _navigatorKeys[_selectedIndex].currentState!.maybePop();
+        final isFirstRouteInCurrentTab = await _navigatorKeys[widget.selectedIndex].currentState!.maybePop();
 
         print('isFirstRouteInCurrentTab: ' + isFirstRouteInCurrentTab.toString());
 
@@ -40,10 +41,10 @@ class _MainScreenState extends State<MainScreen> {
         return isFirstRouteInCurrentTab;
       },
       child: Scaffold(
-        backgroundColor: primaryColor,
+        backgroundColor: Color(0xff222222),
         bottomNavigationBar: BottomNavigationBar(
-          backgroundColor: primaryColor,
-          currentIndex: _selectedIndex,
+          backgroundColor: Color(0xff222222),
+          currentIndex: widget.selectedIndex,
           showSelectedLabels: false,
           showUnselectedLabels: false,
           type: BottomNavigationBarType.fixed,
@@ -56,7 +57,7 @@ class _MainScreenState extends State<MainScreen> {
               label: "Home",
               activeIcon: Icon(
                 Feather.home,
-                color: Colors.white,
+                color: primaryColor,
                 size: 30,
               ),
             ),
@@ -68,7 +69,7 @@ class _MainScreenState extends State<MainScreen> {
               label: "Menu",
               activeIcon: Icon(
                 FontAwesome.list_alt,
-                color: Colors.white,
+                color: primaryColor,
                 size: 30,
               ),
             ),
@@ -80,7 +81,7 @@ class _MainScreenState extends State<MainScreen> {
               label: "Orders",
               activeIcon: Icon(
                 Feather.activity,
-                color: Colors.white,
+                color: primaryColor,
                 size: 30,
               ),
             ),
@@ -92,14 +93,14 @@ class _MainScreenState extends State<MainScreen> {
               label: "User",
               activeIcon: Icon(
                 Feather.user,
-                color: Colors.white,
+                color: primaryColor,
                 size: 30,
               ),
             ),
           ],
           onTap: (index) {
             setState(() {
-              _selectedIndex = index;
+              widget.selectedIndex = index;
             });
           },
         ),
@@ -127,7 +128,7 @@ class _MainScreenState extends State<MainScreen> {
           MenuPage(
             onAddMenuItem: _pushAddMenuItem,
           ),
-          HomePage(),
+          OrderListPage(),
           ProfilePage(),
         ].elementAt(index);
       },
@@ -138,11 +139,11 @@ class _MainScreenState extends State<MainScreen> {
     var routeBuilders = _routeBuilders(context, index);
 
     return Offstage(
-      offstage: _selectedIndex != index,
+      offstage: widget.selectedIndex != index,
       child: Navigator(
         key: _navigatorKeys[index],
         onGenerateRoute: (routeSettings) {
-          return MaterialPageRoute(
+          return CupertinoPageRoute(
             builder: (context) => routeBuilders[routeSettings.name]!(context),
           );
         },

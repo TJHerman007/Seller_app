@@ -33,7 +33,7 @@ class LandingScreen extends StatelessWidget {
                         SizedBox(height: 50),
                         CustomButton(
                             buttonText: 'I have an account',
-                            type: 'white',
+                            type: 'secondary',
                             icon: Icon(Feather.chevron_right),
                             callback: () => {
                                   Navigator.push(
@@ -44,7 +44,7 @@ class LandingScreen extends StatelessWidget {
                         SizedBox(height: 20),
                         CustomButton(
                             buttonText: 'I want to apply',
-                            type: 'white',
+                            type: 'secondary',
                             icon: Icon(Feather.chevron_right),
                             callback: () => {
                                   Navigator.push(

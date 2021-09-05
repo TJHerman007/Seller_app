@@ -54,7 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _verifyOTP(otp) async {
     await apiVerifyOTP(otp, _phone);
-    Navigator.pushReplacement(context, CupertinoPageRoute(builder: (context) => MainScreen()));
+    Navigator.pushReplacement(context, CupertinoPageRoute(builder: (context) => MainScreen(selectedIndex: 0,)));
   }
 
   @override
