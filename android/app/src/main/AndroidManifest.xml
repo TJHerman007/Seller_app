@@ -2,7 +2,11 @@
     package="com.example.komavo_seller">
    <application
         android:requestLegacyExternalStorage="true"
+<<<<<<< HEAD
         android:label="Komavo Business"
+=======
+        android:label="Komavo Sellers"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

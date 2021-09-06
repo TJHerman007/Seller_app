@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
 import '';
+=======
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
 
 class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     return Center(
       child: Container(
         child: Column(
@@ -43,6 +47,10 @@ class ProfilePage extends StatelessWidget {
           ],
         ),
       ),
+=======
+    return Container(
+      color: Colors.lightGreenAccent,
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
     );
   }
 }

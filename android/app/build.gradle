@@ -26,12 +26,15 @@ apply plugin: 'kotlin-android'
 apply plugin: 'com.google.gms.google-services' //this line
 apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
 
+<<<<<<< HEAD
 def keystoreProperties = new Properties()
    def keystorePropertiesFile = rootProject.file('key.properties')
    if (keystorePropertiesFile.exists()) {
        keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
    }
 
+=======
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
 android {
     compileSdkVersion 30
 
@@ -48,6 +51,7 @@ android {
         versionName flutterVersionName
     }
 
+<<<<<<< HEAD
           signingConfigs {
        release {
            keyAlias keystoreProperties['keyAlias']
@@ -61,6 +65,15 @@ android {
            signingConfig signingConfigs.release
        }
    }
+=======
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig signingConfigs.debug
+        }
+    }
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
 }
 
 flutter {

@@ -37,6 +37,7 @@ class Orders extends GetxController {
   void changeStatus(index, orderId, status) async {
     var newStatus = '';
     switch (status) {
+<<<<<<< HEAD
       case 'pending':
         {
           newStatus = 'preparing';
@@ -55,6 +56,20 @@ class Orders extends GetxController {
       'status': newStatus
     };
     var response = await apiController.post('/business/order/update', body);
+=======
+      case 'pending' : {
+        newStatus = 'preparing';
+        break;
+      }
+      case 'preparing' : {
+        newStatus = 'completed';
+        break;
+      }
+      default: newStatus = 'pending';
+    }
+    var body = <String, String>{'order_id': orderId.toString(), 'status': newStatus};
+    var response = apiController.post('/business/order/update', body);
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
     fetchOrders();
     update();
   }

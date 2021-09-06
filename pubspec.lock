@@ -215,7 +215,11 @@ packages:
       name: flutter_plugin_android_lifecycle
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "2.0.3"
+=======
+    version: "2.0.2"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   flutter_screenutil:
     dependency: "direct main"
     description:
@@ -267,21 +271,33 @@ packages:
       name: image_picker
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "0.8.4"
+=======
+    version: "0.8.3+2"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   image_picker_for_web:
     dependency: transitive
     description:
       name: image_picker_for_web
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "2.1.3"
+=======
+    version: "2.1.2"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   image_picker_platform_interface:
     dependency: transitive
     description:
       name: image_picker_platform_interface
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "2.4.1"
+=======
+    version: "2.2.0"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   js:
     dependency: transitive
     description:
@@ -344,7 +360,11 @@ packages:
       name: path_provider
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "2.0.3"
+=======
+    version: "2.0.2"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   path_provider_linux:
     dependency: transitive
     description:
@@ -386,7 +406,11 @@ packages:
       name: platform
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "3.0.2"
+=======
+    version: "3.0.0"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   plugin_platform_interface:
     dependency: transitive
     description:
@@ -407,14 +431,22 @@ packages:
       name: provider
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "6.0.0"
+=======
+    version: "5.0.0"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   rxdart:
     dependency: transitive
     description:
       name: rxdart
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "0.27.2"
+=======
+    version: "0.27.1"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   select_form_field:
     dependency: "direct main"
     description:
@@ -428,7 +460,11 @@ packages:
       name: shared_preferences
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "2.0.7"
+=======
+    version: "2.0.6"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   shared_preferences_linux:
     dependency: transitive
     description:
@@ -456,7 +492,11 @@ packages:
       name: shared_preferences_web
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "2.0.2"
+=======
+    version: "2.0.1"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   shared_preferences_windows:
     dependency: transitive
     description:
@@ -496,14 +536,22 @@ packages:
       name: sqflite
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "2.0.0+4"
+=======
+    version: "2.0.0+3"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   sqflite_common:
     dependency: transitive
     description:
       name: sqflite_common
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "2.0.1"
+=======
+    version: "2.0.0+2"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   stack_trace:
     dependency: transitive
     description:
@@ -573,7 +621,11 @@ packages:
       name: win32
       url: "https://pub.dartlang.org"
     source: hosted
+<<<<<<< HEAD
     version: "2.2.9"
+=======
+    version: "2.2.5"
+>>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
   xdg_directories:
     dependency: transitive
     description:
