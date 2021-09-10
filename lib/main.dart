@@ -1,8 +1,5 @@
-<<<<<<< HEAD
 //@dart =2.9
 
-=======
->>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -24,14 +21,8 @@ import './landing_screen.dart';
 import 'screens/apply/holdingScreen.dart';
 import 'screens/main_screen.dart';
 
-<<<<<<< HEAD
 Future<void> _messageHandler(RemoteMessage message) async {
   print('background message ${message.notification.body}');
-=======
-
-Future<void> _messageHandler(RemoteMessage message) async {
-  print('background message ${message.notification!.body}');
->>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
 }
 
 void main() async {
@@ -47,7 +38,6 @@ void main() async {
     }
   });
   runApp(MyApp());
-<<<<<<< HEAD
   // MultiProvider(
   //   providers: [
   //     ChangeNotifierProvider<OrderProvider>(create: (_) => OrderProvider()),
@@ -56,16 +46,6 @@ void main() async {
   //   child: new MaterialApp(
   //     home: new MyApp(),
   //   )));
-=======
-    // MultiProvider(
-    //   providers: [
-    //     ChangeNotifierProvider<OrderProvider>(create: (_) => OrderProvider()),
-    //     ChangeNotifierProvider<MenuProvider>(create: (_) => MenuProvider()),
-    //   ],
-    //   child: new MaterialApp(
-    //     home: new MyApp(),
-    //   )));
->>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
 }
 
 class MyApp extends StatefulWidget {
@@ -74,17 +54,10 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-<<<<<<< HEAD
   FirebaseMessaging messaging;
   bool userLoggedIn = false;
   bool isVerified = true;
   String token = '';
-=======
-  late FirebaseMessaging messaging;
-  bool userLoggedIn = false;
-  bool isVerified = true;
-  String? token = '';
->>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
 
   checkVerificationStatus() async {
     var checkId = await MySharedPreferences.instance.containsKey('id');
@@ -133,11 +106,7 @@ class _MyAppState extends State<MyApp> {
         final temp = jsonDecode(response.body);
         print(temp);
         await MySharedPreferences.instance
-<<<<<<< HEAD
             .setStringValue('device_token', token);
-=======
-            .setStringValue('device_token', token!);
->>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
         return true;
       } else {
         throw Exception('There was an error processing');
@@ -171,7 +140,6 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-<<<<<<< HEAD
       debugShowCheckedModeBanner: false,
       theme: new ThemeData(fontFamily: 'Raleway'),
       home: ScreenUtilInit(
@@ -194,27 +162,3 @@ class _MyAppState extends State<MyApp> {
     );
   }
 }
-=======
-        debugShowCheckedModeBanner: false,
-        theme: new ThemeData(fontFamily: 'Raleway'),
-        home: ScreenUtilInit(
-            designSize: Size(414, 896),
-            builder: () => new SplashScreen(
-                seconds: 2,
-                navigateAfterSeconds: (userLoggedIn
-                    // ? HomeScreen()
-                    ? MainScreen(
-                        selectedIndex: 0,
-                      )
-                    : isVerified
-                        ? LandingScreen()
-                        : HoldingScreen()),
-                image: new Image.asset('assets/images/komavo_secondary.png'),
-                backgroundColor: primaryColor,
-                styleTextUnderTheLoader: new TextStyle(),
-                photoSize: 150.0,
-                loaderColor: Colors.white)),
-    );
-  }
-}
->>>>>>> 6bd666f0e867ecbca5ae0f47ef34eab3d8c05e84
