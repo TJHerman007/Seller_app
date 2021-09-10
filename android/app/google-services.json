@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "434184150178",
+    "project_id": "komavo-1",
+    "storage_bucket": "komavo-1.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:434184150178:android:14bbe182c04fa776decbfb",
+        "android_client_info": {
+          "package_name": "com.example.komavo_seller"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "434184150178-rb8lev7fsnfkv2edv76a12lh2mphlv8o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBc147v4OzixpCAfr5WLt-p2LhtmMjyM7E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "434184150178-rb8lev7fsnfkv2edv76a12lh2mphlv8o.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
