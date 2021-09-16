@@ -2,6 +2,7 @@ import '../../utils/variables.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../utils/shared_preferences.dart';
+import '../../utils/api.dart';
 
 createMenuItem(
     imageBase64, imageMIME, itemName, itemPrice, itemCategory) async {
@@ -25,6 +26,12 @@ createMenuItem(
   } else {
     throw Exception('Failed to create menu item');
   }
+}
+
+deleteMenuItem(itemId) async {
+  ApiController apiController = ApiController();
+  var response = apiController.delete('/business/menu-item/$itemId');
+  return true;
 }
 
 Future<List<dynamic>> fetchMenuItem() async {

@@ -185,7 +185,36 @@ class _MenuPageState extends State<MenuPage> {
                                               )
                                             ],
                                           )),
-                                    )
+                                    ),
+                                    Spacer(),
+                                    Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        // InkWell(
+                                        //   onTap: () {},
+                                        //   child: Icon(
+                                        //     Feather.edit,
+                                        //     color: Colors.blueAccent,
+                                        //     size: 15,
+                                        //   ),
+                                        // ),
+                                        // SizedBox(
+                                        //   height: 10,
+                                        // ),
+                                        InkWell(
+                                          onTap: () {
+                                            deleteMenuItem(
+                                                snapshot.data[index]['id']);
+                                            setState(() {});
+                                          },
+                                          child: Icon(Feather.trash,
+                                              color: Colors.red, size: 15),
+                                        )
+                                      ],
+                                    ),
                                   ],
                                 ),
                               );

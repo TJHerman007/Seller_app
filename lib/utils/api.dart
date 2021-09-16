@@ -28,14 +28,21 @@ class ApiController {
     //   return res;
     // }
   }
-  get(endpoint) async{
-    var response = await http.get(Uri.parse(baseURL + endpoint),
-    headers: headers);
+
+  get(endpoint) async {
+    var response =
+        await http.get(Uri.parse(baseURL + endpoint), headers: headers);
     return jsonDecode(response.body);
     // if (response.statusCode == 200) {
     //   final res = jsonDecode(response.body);
     //   print(res);
     //   return res;
     // }
+  }
+
+  delete(endpoint) async {
+    var response =
+        await http.delete(Uri.parse(baseURL + endpoint), headers: headers);
+    return jsonDecode(response.body);
   }
 }

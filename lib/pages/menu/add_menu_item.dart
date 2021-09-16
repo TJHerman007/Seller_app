@@ -30,6 +30,7 @@ class _AddMenuItemState extends State<AddMenuItem> {
   final nameController = TextEditingController();
   final priceController = TextEditingController();
   String? _selectedCategory;
+  bool isLoading = false;
 
   List<Map<String, dynamic>>? _categories;
 
@@ -51,15 +52,19 @@ class _AddMenuItemState extends State<AddMenuItem> {
   }
 
   sendCreateMenuItem() async {
+    setState(() {
+      isLoading = true;
+    });
     var imageMime = null;
     var image64 = null;
     if (imagePath != '') {
       image64 = base64Encode(File(imagePath).readAsBytesSync());
       imageMime = lookupMimeType(imagePath);
     }
-    var res = await createMenuItem(image64, imageMime, nameController.text,priceController.text, _selectedCategory);
+    var res = await createMenuItem(image64, imageMime, nameController.text,
+        priceController.text, _selectedCategory);
     if (res) {
-      Provider.of<MenuProvider>(context, listen: false).refreshItems();
+      // Provider.of<MenuProvider>(context, listen: false).refreshItems();
       Navigator.pop(context);
     }
   }
@@ -188,8 +193,7 @@ class _AddMenuItemState extends State<AddMenuItem> {
                         },
                         textAlign: TextAlign.left,
                         controller: nameController,
-                        style:
-                            TextStyle(fontSize: 20, color: lightText),
+                        style: TextStyle(fontSize: 20, color: lightText),
                         decoration: InputDecoration(
                           labelText: 'Item name',
                           labelStyle: TextStyle(color: primaryColor),
@@ -214,8 +218,7 @@ class _AddMenuItemState extends State<AddMenuItem> {
                         },
                         textAlign: TextAlign.left,
                         controller: priceController,
-                        style:
-                            TextStyle(fontSize: 20, color: lightText),
+                        style: TextStyle(fontSize: 20, color: lightText),
                         keyboardType: TextInputType.number,
                         inputFormatters: <TextInputFormatter>[
                           new LengthLimitingTextInputFormatter(10),
@@ -235,20 +238,22 @@ class _AddMenuItemState extends State<AddMenuItem> {
                   SizedBox(
                     height: 50,
                   ),
-                  CustomButton(
-                    buttonText: 'Add item',
-                    type: 'primary',
-                    callback: () {
-                      if (_formKey.currentState!.validate()) {
-                        sendCreateMenuItem();
-                        // Navigator.push(
-                        //   context,
-                        //   CupertinoPageRoute(builder: (context) => new MainScreen(selectedIndex: 1,)))
-                        //   .then((value)=>{ setState((){ })});
-                      }
-                    },
-                    icon: Icon(Feather.check),
-                  )
+                  isLoading
+                      ? CustomButton(
+                          buttonText: 'Please wait...',
+                          type: 'primary',
+                          callback: () {},
+                          icon: Icon(Feather.loader))
+                      : CustomButton(
+                          buttonText: 'Add item',
+                          type: 'primary',
+                          callback: () {
+                            if (_formKey.currentState!.validate()) {
+                              sendCreateMenuItem();
+                            }
+                          },
+                          icon: Icon(Feather.check),
+                        )
                 ],
               ),
             )),

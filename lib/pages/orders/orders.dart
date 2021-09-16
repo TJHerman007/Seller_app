@@ -27,7 +27,16 @@ class _OrderListPageState extends State<OrderListPage> {
 
   final Orders _o = Get.put(Orders());
 
-  
+  getButtonText(status) {
+    switch (status) {
+      case 'pending':
+        return 'Confirm Order';
+      case 'preparing':
+        return 'Order Prepared';
+      default:
+        return 'Confirm Order';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,68 +82,72 @@ class _OrderListPageState extends State<OrderListPage> {
                 if (_o.orders[index].status == 'pending' ||
                     _o.orders[index].status == 'preparing') {
                   return Container(
-                      color: Colors.white,
-                      child: Card(
-                          key: ValueKey(order.id),
-                          margin: EdgeInsets.all(20),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(order.status.toString()),
-                              ListTile(title: Text(order.id.toString())),
-                              orderItems(order.items),
-                              ElevatedButton(
-                                onPressed: () {
-                                  setState(() {
-                                    _o.changeStatus(
-                                      index,
-                                      order.orderId,
-                                      order.status,
-                                    );
-                                  });
-                                },
-                                child: Text(order.status.toString()),
-                              )
-                              // CustomButton(
-                              //     buttonText: order.status,
-                              //     type: 'primary',
-                              //     callback: () => ,
-                              //     icon: Icon(Feather.anchor)),
-                            ],
-                          )));
+                      child: Container(
+                    margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: primaryColor,
+                    ),
+                    padding: EdgeInsets.all(5),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Text('#${order.orderId.toString()}',
+                                style: TextStyle(color: lightText)),
+                            Spacer(),
+                            statusBadge(order.status, false),
+                          ],
+                        ),
+                        Container(
+                            padding: EdgeInsets.only(top: 10, left: 10),
+                            child: Text('Items',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold))),
+                        orderItems(order.items),
+                        CustomButton(
+                            buttonText: getButtonText(order.status.toString()),
+                            type: order.status.toString() == 'pending'
+                                ? 'secondary'
+                                : 'success',
+                            callback: () {
+                              _o.changeStatus(index, order.orderId,
+                                  order.status.toString());
+                            },
+                            icon: Icon(Feather.check)),
+                      ],
+                    ),
+                  ));
                 } else {
                   return Container(
-                    color: Colors.greenAccent,
-                    child: Card(
-                        key: ValueKey(order.id),
-                        margin: EdgeInsets.all(20),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: darkColor,
+                    ),
+                    padding: EdgeInsets.all(5),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
                           children: [
-                            Text(order.status.toString()),
-                            ListTile(title: Text(order.id.toString())),
-                            orderItems(order.items),
-                            ElevatedButton(
-                              onPressed: () {
-                                setState(() {
-                                  _o.changeStatus(
-                                    index,
-                                    order.id,
-                                    order.status,
-                                  );
-                                });
-                              },
-                              child: Text(
-                                order.status.toString(),
-                              ),
-                            ),
-                            // CustomButton(
-                            //     buttonText: order.status,
-                            //     type: 'primary',
-                            //     callback: () => ,
-                            //     icon: Icon(Feather.anchor)),
+                            Text('#${order.orderId.toString()}',
+                                style: TextStyle(color: lightText)),
+                            Spacer(),
+                            statusBadge(order.status, true),
                           ],
-                        )),
+                        ),
+                        Container(
+                            padding: EdgeInsets.only(top: 10, left: 10),
+                            child: Text('Items',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold))),
+                        orderItems(order.items),
+                      ],
+                    ),
                   );
                 }
               },
@@ -152,11 +165,30 @@ class _OrderListPageState extends State<OrderListPage> {
             shrinkWrap: true,
             itemBuilder: (context, index) {
               final item = items[index];
-              print('${item.id} ${item.name}');
-              return Card(
-                key: ValueKey(item.id),
-                child: Text(item.name),
+              print('${item.id} ${item.name} ${item.quantity}');
+              return Row(
+                children: [
+                  Text(item.name, style: TextStyle(color: Colors.white)),
+                  Spacer(),
+                  Text(' x ', style: TextStyle(color: lightText)),
+                  Text(' ${item.quantity}',
+                      style: TextStyle(color: Colors.white)),
+                ],
               );
             }));
+  }
+
+  Widget statusBadge(status, isCompleted) {
+    return Container(
+        padding: EdgeInsets.symmetric(vertical: 3, horizontal: 10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          color: isCompleted ? successColor : Colors.white,
+        ),
+        child: Text(status.toUpperCase(),
+            style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+                color: isCompleted ? lightText : darkText)));
   }
 }
