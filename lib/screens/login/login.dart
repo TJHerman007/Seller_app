@@ -54,7 +54,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _verifyOTP(otp) async {
     await apiVerifyOTP(otp, _phone);
-    Navigator.pushReplacement(context, CupertinoPageRoute(builder: (context) => MainScreen(selectedIndex: 0,)));
+    Navigator.pushReplacement(
+        context,
+        CupertinoPageRoute(
+            builder: (context) => MainScreen(
+                  selectedIndex: 0,
+                )));
   }
 
   @override
@@ -177,24 +182,25 @@ class VerifyOtp extends StatelessWidget {
     return Column(children: [
       SizedBox(height: 30),
       Container(
+          width: double.infinity,
           child: Center(
-        child: OTPTextField(
-          length: 6,
-          width: MediaQuery.of(context).size.width,
-          fieldWidth: 50,
-          style: TextStyle(
-              fontSize: 20,
-              color: Color(0xff666666),
-              fontWeight: FontWeight.bold),
-          textFieldAlignment: MainAxisAlignment.spaceEvenly,
-          fieldStyle: FieldStyle.box,
-          otpFieldStyle: OtpFieldStyle(
-              backgroundColor: Colors.white,
-              borderColor: primaryColor,
-              focusBorderColor: primaryColor),
-          onCompleted: (otp) => verifyOTP(otp),
-        ),
-      )),
+            child: OTPTextField(
+              length: 6,
+              width: MediaQuery.of(context).size.width,
+              fieldWidth: 50,
+              style: TextStyle(
+                  fontSize: 20,
+                  color: Color(0xff666666),
+                  fontWeight: FontWeight.bold),
+              textFieldAlignment: MainAxisAlignment.spaceEvenly,
+              fieldStyle: FieldStyle.box,
+              otpFieldStyle: OtpFieldStyle(
+                  backgroundColor: Colors.white,
+                  borderColor: primaryColor,
+                  focusBorderColor: primaryColor),
+              onCompleted: (otp) => verifyOTP(otp),
+            ),
+          )),
       SizedBox(height: 30),
       Center(
         child: Text('Please enter the OTP',

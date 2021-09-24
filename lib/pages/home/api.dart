@@ -5,10 +5,11 @@ import '../../utils/shared_preferences.dart';
 
 Future<SelfDetails> fetchStoreDetails() async {
   var userId = await MySharedPreferences.instance.getStringValue('id');
-  final response = await http
-      .get(Uri.parse(baseURL + '/business/detail/$userId'), headers: <String, String>{
-    'Content-Type': 'application/json; charset=UTF-8',
-  });
+  final response = await http.get(
+      Uri.parse(baseURL + '/business/detail/$userId'),
+      headers: <String, String>{
+        'Content-Type': 'application/json; charset=UTF-8',
+      });
   if (response.statusCode == 200) {
     final res = jsonDecode(response.body);
     print(res['data']);
@@ -16,6 +17,26 @@ Future<SelfDetails> fetchStoreDetails() async {
     // return Album.fromJson(jsonDecode(response.body));
   } else {
     throw Exception('Failed to load self details');
+  }
+}
+
+openStatus(bool status) async {
+  var userId = await MySharedPreferences.instance.getStringValue('id');
+  final response =
+      await http.post(Uri.parse(baseURL + '/business/update-status'),
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+          body: jsonEncode(<String, dynamic>{
+            "business_id": userId,
+            "status": status,
+          }));
+  if (response.statusCode == 200) {
+    final respose = jsonDecode(response.body);
+    print(respose);
+    return true;
+  } else {
+    throw Exception('Failed to update status');
   }
 }
 

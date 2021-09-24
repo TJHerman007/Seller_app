@@ -1,8 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.komavo_seller">
+    package="com.komavo.komavo_sellers">
    <application
         android:requestLegacyExternalStorage="true"
-        android:label="Komavo Business"
+        android:label="Komavo Sellers"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
