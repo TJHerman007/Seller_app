@@ -41,9 +41,13 @@ class _HomeScreenState extends State<HomeScreen> {
         });
   }
 
+<<<<<<< HEAD
   updateIsOpenStatus(value) {
     updateStatus(value);
   }
+=======
+  late bool isOpen;
+>>>>>>> 0e42d0b3ea2a3f039cf6ae51e87873b3786c7f2c
 
   @override
   Widget build(BuildContext context) {
