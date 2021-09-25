@@ -32,14 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
             }));
   }
 
-  sendStatus() async {
-    await openStatus(status[0]);
-  }
-
-  List<bool> status = [
-    true,
-    false,
-  ];
+  late bool isOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -152,12 +145,15 @@ class _HomeScreenState extends State<HomeScreen> {
                             activeFgColor: Colors.white,
                             inactiveBgColor: Colors.grey,
                             inactiveFgColor: Colors.white,
-                            initialLabelIndex: 1,
+                            initialLabelIndex:
+                                snapshot.data!.isOpen == true ? 0 : 1,
                             totalSwitches: 2,
                             labels: ['Open', 'Closed'],
                             radiusStyle: true,
-                            onToggle: (status) {
-                              sendStatus();
+                            onToggle: (index) {
+                              print(isOpen);
+                              isOpen = index.isEven;
+                              openStatus(isOpen);
                             },
                           ),
                         ],

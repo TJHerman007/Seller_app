@@ -22,15 +22,17 @@ Future<SelfDetails> fetchStoreDetails() async {
 
 openStatus(bool status) async {
   var userId = await MySharedPreferences.instance.getStringValue('id');
+  var body = jsonEncode(<String, dynamic>{
+    'business_id': int.parse(userId),
+    'status': status,
+  });
+  print(body);
   final response =
       await http.post(Uri.parse(baseURL + '/business/update-status'),
           headers: <String, String>{
             'Content-Type': 'application/json; charset=UTF-8',
           },
-          body: jsonEncode(<String, dynamic>{
-            "business_id": userId,
-            "status": status,
-          }));
+          body: body);
   if (response.statusCode == 200) {
     final respose = jsonDecode(response.body);
     print(respose);
