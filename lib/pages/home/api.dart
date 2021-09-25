@@ -12,7 +12,9 @@ Future<SelfDetails> fetchStoreDetails() async {
       });
   if (response.statusCode == 200) {
     final res = jsonDecode(response.body);
-    print(res['data']);
+    print(res);
+    await MySharedPreferences.instance
+        .setBooleanValue('is_open', res['data']['is_open']);
     return SelfDetails.fromJson(res['data']);
     // return Album.fromJson(jsonDecode(response.body));
   } else {
@@ -20,7 +22,7 @@ Future<SelfDetails> fetchStoreDetails() async {
   }
 }
 
-openStatus(bool status) async {
+updateStatus(bool status) async {
   var userId = await MySharedPreferences.instance.getStringValue('id');
   final response =
       await http.post(Uri.parse(baseURL + '/business/update-status'),
@@ -32,8 +34,6 @@ openStatus(bool status) async {
             "status": status,
           }));
   if (response.statusCode == 200) {
-    final respose = jsonDecode(response.body);
-    print(respose);
     return true;
   } else {
     throw Exception('Failed to update status');

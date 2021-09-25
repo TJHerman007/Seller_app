@@ -5,6 +5,7 @@ import 'package:komavo_seller/main.dart';
 import 'package:komavo_seller/utils/shared_preferences.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_switch/flutter_switch.dart';
 import 'package:toggle_switch/toggle_switch.dart';
 import '../../utils/variables.dart';
 import 'package:flutter_icons/flutter_icons.dart';
@@ -20,7 +21,9 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String firstName = 'There';
+  bool isOpenStatus = true;
   late Future<SelfDetails> selfDetails;
+
   @override
   void initState() {
     super.initState();
@@ -30,16 +33,17 @@ class _HomeScreenState extends State<HomeScreen> {
         .then((value) => setState(() {
               firstName = value;
             }));
+    MySharedPreferences.instance.getBooleanValue('is_open').then((value) => {
+          print('ISOPEN - $value'),
+          setState(() {
+            isOpenStatus = value;
+          })
+        });
   }
 
-  sendStatus() async {
-    await openStatus(status[0]);
+  updateIsOpenStatus(value) {
+    updateStatus(value);
   }
-
-  List<bool> status = [
-    true,
-    false,
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -139,26 +143,29 @@ class _HomeScreenState extends State<HomeScreen> {
                                   color: Color(0xff666666)),
                             ),
                           ),
-                          SizedBox(
-                            height: 15,
-                          ),
-                          ToggleSwitch(
-                            minWidth: 90.0,
-                            cornerRadius: 20.0,
-                            activeBgColors: [
-                              [Colors.green[800]!],
-                              [Colors.red[800]!]
-                            ],
-                            activeFgColor: Colors.white,
-                            inactiveBgColor: Colors.grey,
-                            inactiveFgColor: Colors.white,
-                            initialLabelIndex: 1,
-                            totalSwitches: 2,
-                            labels: ['Open', 'Closed'],
-                            radiusStyle: true,
-                            onToggle: (status) {
-                              sendStatus();
-                            },
+                          Spacer(),
+                          Container(
+                            margin: EdgeInsets.only(bottom: 10),
+                            child: FlutterSwitch(
+                              width: 300.0,
+                              height: 50.0,
+                              valueFontSize: 15.0,
+                              toggleSize: 45.0,
+                              value: isOpenStatus,
+                              borderRadius: 30.0,
+                              padding: 8.0,
+                              showOnOff: true,
+                              activeText: 'Serving',
+                              activeColor: successColor,
+                              inactiveText: 'Not Serving',
+                              inactiveColor: primaryColor,
+                              onToggle: (val) {
+                                setState(() {
+                                  isOpenStatus = val;
+                                });
+                                updateIsOpenStatus(val);
+                              },
+                            ),
                           ),
                         ],
                       ),
