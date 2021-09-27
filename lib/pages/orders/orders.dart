@@ -1,3 +1,4 @@
+// @dart=2.9
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -8,24 +9,23 @@ import 'package:http/http.dart' as http;
 import 'package:komavo_seller/utils/providers.dart';
 import 'package:provider/provider.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../utils/variables.dart';
 import '../../utils/buttons.dart';
 import '../../utils/api.dart';
 import 'utils.dart';
-import '../../state/orders.dart';
+import '../../controller/orders.dart';
 
 class OrderListPage extends StatefulWidget {
-  const OrderListPage({Key? key}) : super(key: key);
+  const OrderListPage({Key key}) : super(key: key);
 
   @override
   _OrderListPageState createState() => _OrderListPageState();
 }
 
 class _OrderListPageState extends State<OrderListPage> {
-  ApiController apiController = ApiController();
-
-  final Orders _o = Get.put(Orders());
+  var orderController = Get.put(OrderController());
 
   getButtonText(status) {
     switch (status) {
@@ -36,6 +36,12 @@ class _OrderListPageState extends State<OrderListPage> {
       default:
         return 'Confirm Order';
     }
+  }
+
+  @override
+  void initState() {
+    orderController.callOrdersMethod();
+    super.initState();
   }
 
   @override
@@ -71,88 +77,107 @@ class _OrderListPageState extends State<OrderListPage> {
               ],
             ),
           ),
-          Obx(
-            () => Expanded(
-                child: ListView.builder(
-              physics: BouncingScrollPhysics(),
-              scrollDirection: Axis.vertical,
-              itemCount: _o.orders.length,
-              itemBuilder: (context, index) {
-                final order = _o.orders[index];
-                if (_o.orders[index].status == 'pending' ||
-                    _o.orders[index].status == 'preparing') {
-                  return Container(
-                      child: Container(
-                    margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: primaryColor,
-                    ),
-                    padding: EdgeInsets.all(5),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Text('#${order.orderId.toString()}',
-                                style: TextStyle(color: lightText)),
-                            Spacer(),
-                            statusBadge(order.status, false),
-                          ],
-                        ),
-                        Container(
-                            padding: EdgeInsets.only(top: 10, left: 10),
-                            child: Text('Items',
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold))),
-                        orderItems(order.items),
-                        CustomButton(
-                            buttonText: getButtonText(order.status.toString()),
-                            type: order.status.toString() == 'pending'
-                                ? 'secondary'
-                                : 'success',
-                            callback: () {
-                              _o.changeStatus(index, order.orderId,
-                                  order.status.toString());
-                            },
-                            icon: Icon(Feather.check)),
-                      ],
-                    ),
-                  ));
-                } else {
-                  return Container(
-                    margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: darkColor,
-                    ),
-                    padding: EdgeInsets.all(5),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Text('#${order.orderId.toString()}',
-                                style: TextStyle(color: lightText)),
-                            Spacer(),
-                            statusBadge(order.status, true),
-                          ],
-                        ),
-                        Container(
-                            padding: EdgeInsets.only(top: 10, left: 10),
-                            child: Text('Items',
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold))),
-                        orderItems(order.items),
-                      ],
-                    ),
-                  );
-                }
-              },
-            )),
-          )
+          Expanded(child: Obx(() {
+            return orderController.fetchLoading.value
+                ? Center(
+                    child: CircularProgressIndicator(
+                    color: primaryColor,
+                  ))
+                : orderController.orders.length == 0
+                    ? emptyOrderWidget()
+                    : ListView.builder(
+                        physics: BouncingScrollPhysics(),
+                        scrollDirection: Axis.vertical,
+                        itemCount: orderController.orders.length,
+                        itemBuilder: (context, index) {
+                          var data = orderController.orders;
+                          final order = data[index];
+                          if (data[index].status == 'pending' ||
+                              data[index].status == 'preparing') {
+                            return Container(
+                                child: Container(
+                              margin: EdgeInsets.symmetric(
+                                  vertical: 10, horizontal: 20),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: primaryColor,
+                              ),
+                              padding: EdgeInsets.all(5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Text('#${order.orderId.toString()}',
+                                          style: TextStyle(
+                                              color: lightText, fontSize: 20)),
+                                      Spacer(),
+                                      statusBadge(order.status, false),
+                                    ],
+                                  ),
+                                  Container(
+                                      padding:
+                                          EdgeInsets.only(top: 10, left: 10),
+                                      child: Text('Items',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold))),
+                                  orderItems(order.items),
+                                  CustomButton(
+                                      buttonText: getButtonText(
+                                          order.status.toString()),
+                                      type: order.status.toString() == 'pending'
+                                          ? 'secondary'
+                                          : 'success',
+                                      callback: () {
+                                        // updateOrderStatus(index, order.orderId,
+                                        //     order.status.toString());
+                                        orderController.changeStatus(
+                                            index,
+                                            order.orderId,
+                                            order.status.toString());
+                                        // setState(() {});
+                                        orderController.getallorders();
+                                      },
+                                      icon: Icon(Feather.check)),
+                                ],
+                              ),
+                            ));
+                          } else {
+                            return Container(
+                              margin: EdgeInsets.symmetric(
+                                  vertical: 10, horizontal: 20),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: darkColor,
+                              ),
+                              padding: EdgeInsets.all(5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Text('#${order.orderId.toString()}',
+                                          style: TextStyle(
+                                              color: lightText, fontSize: 20)),
+                                      Spacer(),
+                                      statusBadge(order.status, true),
+                                    ],
+                                  ),
+                                  Container(
+                                      padding:
+                                          EdgeInsets.only(top: 10, left: 10),
+                                      child: Text('Items',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold))),
+                                  orderItems(order.items),
+                                ],
+                              ),
+                            );
+                          }
+                        });
+          })),
         ]));
   }
 
@@ -165,7 +190,6 @@ class _OrderListPageState extends State<OrderListPage> {
             shrinkWrap: true,
             itemBuilder: (context, index) {
               final item = items[index];
-              print('${item.id} ${item.name} ${item.quantity}');
               return Row(
                 children: [
                   Text(item.name, style: TextStyle(color: Colors.white)),
@@ -190,5 +214,19 @@ class _OrderListPageState extends State<OrderListPage> {
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
                 color: isCompleted ? lightText : darkText)));
+  }
+
+  Widget emptyOrderWidget() {
+    return Container(
+      child: Center(
+        child: Column(
+          children: [
+            SizedBox(height: 150),
+            Image.asset('assets/images/no-order.png', width: 200),
+            Text('No Orders', style: TextStyle(color: lightText)),
+          ],
+        ),
+      ),
+    );
   }
 }

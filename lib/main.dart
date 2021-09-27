@@ -5,47 +5,51 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:komavo_seller/pages/menu/menu_page.dart';
-import 'package:flutter/foundation.dart';
-import 'package:provider/provider.dart';
 import 'package:http/http.dart' as http;
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart';
 
-import 'screens/login/login.dart';
-import 'pages/home/home.dart';
 import 'package:splashscreen/splashscreen.dart';
 import 'utils/variables.dart';
 import 'utils/shared_preferences.dart';
-import 'utils/providers.dart';
 import './landing_screen.dart';
 import 'screens/apply/holdingScreen.dart';
 import 'screens/main_screen.dart';
+import 'controller/orders.dart';
+
+const AndroidNotificationChannel channel = AndroidNotificationChannel(
+    'high_importance_channel',
+    'High Importance Channel',
+    'This channel is used for impotant notification',
+    importance: Importance.high,
+    playSound: true);
+
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+    FlutterLocalNotificationsPlugin();
 
 Future<void> _messageHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
   print('background message ${message.notification.body}');
 }
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   FirebaseMessaging.onBackgroundMessage(_messageHandler);
-  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-    print('Got a message whilst in the foreground!');
-    print('Message data: ${message.data}');
 
-    if (message.notification != null) {
-      print('Message also contained a notification: ${message.notification}');
-    }
-  });
+  await flutterLocalNotificationsPlugin
+      .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>()
+      ?.createNotificationChannel(channel);
+
+  await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+    alert: true,
+    badge: true,
+    sound: true,
+  );
   runApp(MyApp());
-  // MultiProvider(
-  //   providers: [
-  //     ChangeNotifierProvider<OrderProvider>(create: (_) => OrderProvider()),
-  //     ChangeNotifierProvider<MenuProvider>(create: (_) => MenuProvider()),
-  //   ],
-  //   child: new MaterialApp(
-  //     home: new MyApp(),
-  //   )));
 }
 
 class MyApp extends StatefulWidget {
@@ -58,6 +62,51 @@ class _MyAppState extends State<MyApp> {
   bool userLoggedIn = false;
   bool isVerified = true;
   String token = '';
+
+  var orderController = Get.put(OrderController());
+
+  @override
+  void initState() {
+    super.initState();
+    messaging = FirebaseMessaging.instance;
+    messaging.getToken().then((value) {
+      print('DEVICE TOKEN : $value');
+      setState(() {
+        token = value;
+      });
+    });
+    checkVerificationStatus();
+    updateDeviceToken();
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      RemoteNotification notification = message.notification;
+      AndroidNotification android = message.notification?.android;
+      if (notification != null && android != null) {
+        orderController.callOrdersMethod();
+        flutterLocalNotificationsPlugin.show(
+            notification.hashCode,
+            notification.title,
+            notification.body,
+            NotificationDetails(
+              android: AndroidNotificationDetails(
+                channel.id,
+                channel.name,
+                channel.description,
+                color: primaryColor,
+                playSound: true,
+                icon: '@mipmap/ic_launcher',
+              ),
+            ));
+      }
+
+      FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+        RemoteNotification notification = message.notification;
+        AndroidNotification android = message.notification?.android;
+        if (notification != null && android != null) {
+          Get.to(MainScreen(selectedIndex: 2));
+        }
+      });
+    });
+  }
 
   checkVerificationStatus() async {
     var checkId = await MySharedPreferences.instance.containsKey('id');
@@ -113,19 +162,6 @@ class _MyAppState extends State<MyApp> {
       }
     } else
       return false;
-  }
-
-  void initState() {
-    super.initState();
-    messaging = FirebaseMessaging.instance;
-    messaging.getToken().then((value) {
-      print(value);
-      setState(() {
-        token = value;
-      });
-    });
-    checkVerificationStatus();
-    updateDeviceToken();
   }
 
   _MyAppState() {

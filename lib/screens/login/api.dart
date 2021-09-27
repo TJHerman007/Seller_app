@@ -52,6 +52,9 @@ verifyOTP(otp, phone) async {
       MySharedPreferences.instance
           .setStringValue('phone', temp['data']['phone'].toString());
       MySharedPreferences.instance.setBooleanValue('loggedIn', true);
+
+      MySharedPreferences.instance
+          .setBooleanValue('is_open', temp['data']['is_open']);
     }
     return true;
     // return Album.fromJson(jsonDecode(response.body));

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import 'variables.dart';
 import 'shared_preferences.dart';
@@ -21,7 +22,6 @@ class ApiController {
   post(endpoint, body) async {
     var response = await http.post(Uri.parse(baseURL + endpoint),
         headers: headers, body: jsonEncode(body));
-    print(response.body);
     return jsonDecode(response.body);
     // if (response.statusCode == 200) {
     //   print(res);

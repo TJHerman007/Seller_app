@@ -1,62 +1,33 @@
 {
   "project_info": {
-    "project_number": "434184150178",
-    "project_id": "komavo-1",
-    "storage_bucket": "komavo-1.appspot.com"
+    "project_number": "914503623576",
+    "project_id": "komavo-cd2a1",
+    "storage_bucket": "komavo-cd2a1.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:434184150178:android:14bbe182c04fa776decbfb",
+        "mobilesdk_app_id": "1:914503623576:android:80903c83278ec3412681ed",
         "android_client_info": {
           "package_name": "com.komavo.komavo_sellers"
         }
       },
       "oauth_client": [
         {
-          "client_id": "434184150178-rb8lev7fsnfkv2edv76a12lh2mphlv8o.apps.googleusercontent.com",
+          "client_id": "914503623576-3dg4785crn553vea7a751nifn4h8jbfa.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBc147v4OzixpCAfr5WLt-p2LhtmMjyM7E"
+          "current_key": "AIzaSyA35P170KUlTsc-gprtu1EGsqIHaqt15ZM"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "434184150178-rb8lev7fsnfkv2edv76a12lh2mphlv8o.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:434184150178:android:ad21fb0c5553f9e2decbfb",
-        "android_client_info": {
-          "package_name": "com.komavo.komavo_sellers"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "434184150178-rb8lev7fsnfkv2edv76a12lh2mphlv8o.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBc147v4OzixpCAfr5WLt-p2LhtmMjyM7E"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "434184150178-rb8lev7fsnfkv2edv76a12lh2mphlv8o.apps.googleusercontent.com",
+              "client_id": "914503623576-3dg4785crn553vea7a751nifn4h8jbfa.apps.googleusercontent.com",
               "client_type": 3
             }
           ]
