@@ -63,7 +63,7 @@ class _OrderListPageState extends State<OrderListPage> {
         width: double.infinity,
         margin: EdgeInsets.only(bottom: 20),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SizedBox(height: 50),
+          SizedBox(height: 20),
           Container(
             padding: EdgeInsets.symmetric(vertical: 20, horizontal: 30),
             child: Row(

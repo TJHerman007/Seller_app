@@ -5,13 +5,11 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Container(
-        child: Column(
-          children: [
-            SizedBox(
-              height: 300,
-            ),
-            Text(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Center(
+            child: Text(
               'Coming Soon',
               style: TextStyle(
                 color: Colors.white60,
@@ -19,29 +17,29 @@ class ProfilePage extends StatelessWidget {
                 fontFamily: 'Raleway',
               ),
             ),
-            SizedBox(
-              height: 20,
+          ),
+          SizedBox(
+            height: 20,
+          ),
+          Text(
+            'Our developers are working on it',
+            style: TextStyle(
+              color: Colors.white60,
+              fontSize: 15,
+              fontFamily: 'Raleway',
             ),
-            Text(
-              'Our developers are working on it',
-              style: TextStyle(
-                color: Colors.white60,
-                fontSize: 15,
-                fontFamily: 'Raleway',
-              ),
+          ),
+          SizedBox(
+            height: 200,
+          ),
+          Text(
+            'App version : Beta \(1.0.0\)',
+            style: TextStyle(
+              color: Colors.grey[500],
+              fontSize: 15,
             ),
-            SizedBox(
-              height: 300,
-            ),
-            Text(
-              'App version : Beta \(1.0.0\)',
-              style: TextStyle(
-                color: Colors.grey[500],
-                fontSize: 15,
-              ),
-            )
-          ],
-        ),
+          )
+        ],
       ),
     );
   }

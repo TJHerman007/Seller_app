@@ -33,9 +33,11 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        final isFirstRouteInCurrentTab = await _navigatorKeys[widget.selectedIndex].currentState!.maybePop();
+        final isFirstRouteInCurrentTab =
+            await _navigatorKeys[widget.selectedIndex].currentState!.maybePop();
 
-        print('isFirstRouteInCurrentTab: ' + isFirstRouteInCurrentTab.toString());
+        print(
+            'isFirstRouteInCurrentTab: ' + isFirstRouteInCurrentTab.toString());
 
         // let system handle back button if we're on the first route
         return isFirstRouteInCurrentTab;
@@ -50,10 +52,7 @@ class _MainScreenState extends State<MainScreen> {
           type: BottomNavigationBarType.fixed,
           items: [
             BottomNavigationBarItem(
-              icon: Icon(
-                Feather.home,
-                color: Colors.white54
-              ),
+              icon: Icon(Feather.home, color: Colors.white54),
               label: "Home",
               activeIcon: Icon(
                 Feather.home,
@@ -117,7 +116,8 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   void _pushAddMenuItem() {
-    Navigator.push(context, CupertinoPageRoute(builder: (context) => AddMenuItem()));
+    Navigator.push(
+        context, CupertinoPageRoute(builder: (context) => AddMenuItem()));
   }
 
   Map<String, WidgetBuilder> _routeBuilders(BuildContext context, int index) {

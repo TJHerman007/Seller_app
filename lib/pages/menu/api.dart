@@ -37,5 +37,16 @@ deleteMenuItem(itemId) async {
 Future<List<dynamic>> fetchMenuItem() async {
   var userId = await MySharedPreferences.instance.getStringValue('id');
   var response = await http.get(Uri.parse(baseURL + '/business/menu/$userId'));
+
+  // if (response.statusCode == 200) {
+  //   final res = jsonDecode(response.body);
+  //   print(res);
+  //   await MySharedPreferences.instance
+  //       .setBooleanValue('in_stock', res['data']['in_stock']);
+
+  //   // return Album.fromJson(jsonDecode(response.body));
+  // } else {
+  //   throw Exception('Failed to load self details');
+  // }
   return json.decode(response.body)['data'];
 }

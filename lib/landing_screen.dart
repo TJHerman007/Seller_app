@@ -18,7 +18,7 @@ class LandingScreen extends StatelessWidget {
             alignment: Alignment.center,
             child: Column(
               children: [
-                SizedBox(height: 150),
+                SizedBox(height: 50),
                 Container(
                   padding: EdgeInsets.all(20),
                   child: Image.asset('assets/images/landing-hero.png'),

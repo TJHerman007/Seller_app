@@ -39,7 +39,7 @@ class _ApplyAccountState extends State<ApplyAccount> {
         body: SingleChildScrollView(
           child: Container(
             child: Column(children: [
-              SizedBox(height: 200),
+              SizedBox(height: 70),
               Image.asset('assets/images/komavo_secondary.png', width: 200),
               Container(
                   margin: EdgeInsets.only(top: 30),

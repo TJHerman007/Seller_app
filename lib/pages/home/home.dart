@@ -63,11 +63,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       height: double.infinity,
       width: double.infinity,
-      margin: EdgeInsets.only(bottom: 20),
+      margin: EdgeInsets.only(bottom: 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: 50),
+          SizedBox(height: 20),
           Container(
             padding: EdgeInsets.all(30),
             child: Row(
@@ -94,82 +94,93 @@ class _HomeScreenState extends State<HomeScreen> {
                 future: selfDetails,
                 builder: (context, snapshot) {
                   if (snapshot.hasData) {
-                    return Container(
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(30)),
-                          color: Color(0xff222222),
-                          boxShadow: [
-                            new BoxShadow(
-                              color: Color(0xff111111),
-                              blurRadius: 20.0,
+                    return ListView.builder(
+                        itemCount: 1,
+                        itemBuilder: (context, index) {
+                          return Container(
+                            height: 400,
+                            decoration: BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(30)),
+                                color: Color(0xff222222),
+                                boxShadow: [
+                                  new BoxShadow(
+                                    color: Color(0xff111111),
+                                    blurRadius: 20.0,
+                                  ),
+                                ]),
+                            margin: EdgeInsets.only(
+                              top: 5,
+                              bottom: 20,
+                              left: 30,
+                              right: 30,
                             ),
-                          ]),
-                      margin: EdgeInsets.all(30),
-                      padding: EdgeInsets.all(10),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ClipRRect(
-                              borderRadius: BorderRadius.circular(20),
-                              child: CachedNetworkImage(
-                                imageUrl:
-                                    '$s3_prefix${snapshot.data!.storeImage}',
-                                placeholder: (context, url) {
-                                  return AspectRatio(
-                                    aspectRatio: 16 / 9,
-                                    child: Shimmer.fromColors(
-                                        baseColor: Color(0xffdddddd),
-                                        highlightColor: Color(0xffffffff),
-                                        child: Container(
-                                          height: double.infinity,
-                                          width: double.infinity,
-                                          decoration: BoxDecoration(
-                                              color: Color(0xffdddddd)),
-                                        )),
-                                  );
-                                },
-                              )),
-                          SizedBox(
-                            height: 20,
-                          ),
-                          Container(
-                            width: double.infinity,
-                            child: Text(
-                              snapshot.data!.storeName,
-                              textAlign: TextAlign.left,
-                              style: TextStyle(
-                                  fontSize: 30,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xff666666)),
+                            padding: EdgeInsets.all(10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                ClipRRect(
+                                    borderRadius: BorderRadius.circular(20),
+                                    child: CachedNetworkImage(
+                                      imageUrl:
+                                          '$s3_prefix${snapshot.data!.storeImage}',
+                                      placeholder: (context, url) {
+                                        return AspectRatio(
+                                          aspectRatio: 16 / 9,
+                                          child: Shimmer.fromColors(
+                                              baseColor: Color(0xffdddddd),
+                                              highlightColor: Color(0xffffffff),
+                                              child: Container(
+                                                height: double.infinity,
+                                                width: double.infinity,
+                                                decoration: BoxDecoration(
+                                                    color: Color(0xffdddddd)),
+                                              )),
+                                        );
+                                      },
+                                    )),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                Container(
+                                  width: double.infinity,
+                                  child: Text(
+                                    snapshot.data!.storeName,
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                        fontSize: 30,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xff666666)),
+                                  ),
+                                ),
+                                Spacer(),
+                                Container(
+                                  margin: EdgeInsets.only(bottom: 10),
+                                  child: FlutterSwitch(
+                                    width: 300.0,
+                                    height: 50.0,
+                                    valueFontSize: 15.0,
+                                    toggleSize: 45.0,
+                                    value: isOpenStatus,
+                                    borderRadius: 30.0,
+                                    padding: 8.0,
+                                    showOnOff: true,
+                                    activeText: 'Serving',
+                                    activeColor: successColor,
+                                    inactiveText: 'Not Serving',
+                                    inactiveColor: primaryColor,
+                                    onToggle: (val) {
+                                      setState(() {
+                                        isOpenStatus = val;
+                                      });
+                                      updateIsOpenStatus(val);
+                                    },
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                          Spacer(),
-                          Container(
-                            margin: EdgeInsets.only(bottom: 10),
-                            child: FlutterSwitch(
-                              width: 300.0,
-                              height: 50.0,
-                              valueFontSize: 15.0,
-                              toggleSize: 45.0,
-                              value: isOpenStatus,
-                              borderRadius: 30.0,
-                              padding: 8.0,
-                              showOnOff: true,
-                              activeText: 'Serving',
-                              activeColor: successColor,
-                              inactiveText: 'Not Serving',
-                              inactiveColor: primaryColor,
-                              onToggle: (val) {
-                                setState(() {
-                                  isOpenStatus = val;
-                                });
-                                updateIsOpenStatus(val);
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
+                          );
+                        });
                   } else if (snapshot.hasError) {
                     return Text('${snapshot.error}');
                   }

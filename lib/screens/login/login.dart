@@ -71,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
           alignment: Alignment.center,
           child: Column(
             children: [
-              SizedBox(height: 300),
+              SizedBox(height: 100),
               Container(
                   child: Image.asset('assets/images/komavo_secondary.png',
                       width: 300)),

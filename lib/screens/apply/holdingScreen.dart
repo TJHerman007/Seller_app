@@ -18,7 +18,7 @@ class _HoldingScreenState extends State<HoldingScreen> {
         child: Container(
           child: Column(
             children: [
-              SizedBox(height: 200),
+              SizedBox(height: 70),
               Center(
                 child: Image.asset(
                   'assets/images/komavo_secondary.png',
