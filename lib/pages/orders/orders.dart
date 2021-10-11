@@ -40,6 +40,7 @@ class _OrderListPageState extends State<OrderListPage> {
 
   @override
   void initState() {
+    fetchOrders();
     orderController.callOrdersMethod();
     super.initState();
   }
@@ -85,98 +86,108 @@ class _OrderListPageState extends State<OrderListPage> {
                   ))
                 : orderController.orders.length == 0
                     ? emptyOrderWidget()
-                    : ListView.builder(
-                        physics: BouncingScrollPhysics(),
-                        scrollDirection: Axis.vertical,
-                        itemCount: orderController.orders.length,
-                        itemBuilder: (context, index) {
-                          var data = orderController.orders;
-                          final order = data[index];
-                          if (data[index].status == 'pending' ||
-                              data[index].status == 'preparing') {
-                            return Container(
-                                child: Container(
-                              margin: EdgeInsets.symmetric(
-                                  vertical: 10, horizontal: 20),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: primaryColor,
-                              ),
-                              padding: EdgeInsets.all(5),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
+                    : RefreshIndicator(
+                        onRefresh: fetchOrders,
+                        child: ListView.builder(
+                            physics: BouncingScrollPhysics(),
+                            scrollDirection: Axis.vertical,
+                            itemCount: orderController.orders.length,
+                            itemBuilder: (context, index) {
+                              var data = orderController.orders;
+                              final order = data[index];
+                              if (data[index].status == 'pending' ||
+                                  data[index].status == 'preparing') {
+                                return Container(
+                                    child: Container(
+                                  margin: EdgeInsets.symmetric(
+                                      vertical: 10, horizontal: 20),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    color: primaryColor,
+                                  ),
+                                  padding: EdgeInsets.all(5),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Text('#${order.orderId.toString()}',
-                                          style: TextStyle(
-                                              color: lightText, fontSize: 20)),
-                                      Spacer(),
-                                      statusBadge(order.status, false),
+                                      Row(
+                                        children: [
+                                          Text('#${order.orderId.toString()}',
+                                              style: TextStyle(
+                                                  color: lightText,
+                                                  fontSize: 20)),
+                                          Spacer(),
+                                          statusBadge(order.status, false),
+                                        ],
+                                      ),
+                                      Container(
+                                          padding: EdgeInsets.only(
+                                              top: 10, left: 10),
+                                          child: Text('Items',
+                                              style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontWeight:
+                                                      FontWeight.bold))),
+                                      orderItems(order.items),
+                                      CustomButton(
+                                          buttonText: getButtonText(
+                                              order.status.toString()),
+                                          type: order.status.toString() ==
+                                                  'pending'
+                                              ? 'secondary'
+                                              : 'success',
+                                          callback: () {
+                                            // updateOrderStatus(index, order.orderId,
+                                            //     order.status.toString());
+                                            orderController.changeStatus(
+                                                index,
+                                                order.orderId,
+                                                order.status.toString());
+                                            // setState(() {});
+                                            orderController.getallorders();
+                                          },
+                                          icon: Icon(Feather.check)),
                                     ],
                                   ),
-                                  Container(
-                                      padding:
-                                          EdgeInsets.only(top: 10, left: 10),
-                                      child: Text('Items',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold))),
-                                  orderItems(order.items),
-                                  CustomButton(
-                                      buttonText: getButtonText(
-                                          order.status.toString()),
-                                      type: order.status.toString() == 'pending'
-                                          ? 'secondary'
-                                          : 'success',
-                                      callback: () {
-                                        // updateOrderStatus(index, order.orderId,
-                                        //     order.status.toString());
-                                        orderController.changeStatus(
-                                            index,
-                                            order.orderId,
-                                            order.status.toString());
-                                        // setState(() {});
-                                        orderController.getallorders();
-                                      },
-                                      icon: Icon(Feather.check)),
-                                ],
-                              ),
-                            ));
-                          } else {
-                            return Container(
-                              margin: EdgeInsets.symmetric(
-                                  vertical: 10, horizontal: 20),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: darkColor,
-                              ),
-                              padding: EdgeInsets.all(5),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
+                                ));
+                              } else {
+                                return Container(
+                                  margin: EdgeInsets.symmetric(
+                                      vertical: 10, horizontal: 20),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    color: darkColor,
+                                  ),
+                                  padding: EdgeInsets.all(5),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Text('#${order.orderId.toString()}',
-                                          style: TextStyle(
-                                              color: lightText, fontSize: 20)),
-                                      Spacer(),
-                                      statusBadge(order.status, true),
+                                      Row(
+                                        children: [
+                                          Text('#${order.orderId.toString()}',
+                                              style: TextStyle(
+                                                  color: lightText,
+                                                  fontSize: 20)),
+                                          Spacer(),
+                                          statusBadge(order.status, true),
+                                        ],
+                                      ),
+                                      Container(
+                                          padding: EdgeInsets.only(
+                                              top: 10, left: 10),
+                                          child: Text('Items',
+                                              style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontWeight:
+                                                      FontWeight.bold))),
+                                      orderItems(order.items),
                                     ],
                                   ),
-                                  Container(
-                                      padding:
-                                          EdgeInsets.only(top: 10, left: 10),
-                                      child: Text('Items',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold))),
-                                  orderItems(order.items),
-                                ],
-                              ),
-                            );
-                          }
-                        });
+                                );
+                              }
+                            }),
+                      );
           })),
         ]));
   }

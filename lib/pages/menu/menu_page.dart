@@ -21,7 +21,7 @@ import 'api.dart';
 
 class MenuPage extends StatefulWidget {
   final onAddMenuItem;
-  MenuPage({Key? key, required this.onAddMenuItem}) : super(key: key);
+  MenuPage({Key? key, this.onAddMenuItem}) : super(key: key);
 
   @override
   _MenuPageState createState() => _MenuPageState();
@@ -50,6 +50,11 @@ class _MenuPageState extends State<MenuPage> {
 
   String _price(dynamic menuItem) {
     return menuItem['price'].toString();
+  }
+
+  @override
+  void initState() {
+    super.initState();
   }
 
   @override
@@ -185,25 +190,30 @@ class _MenuPageState extends State<MenuPage> {
                                             InkWell(
                                               onTap: () {
                                                 print('edit pressed');
-                                                showModalBottomSheet(
-                                                    context: context,
-                                                    builder:
-                                                        (BuildContext context) {
-                                                      return EditMenu(
-                                                          itemId: snapshot
-                                                                  .data[index]
-                                                              ['id'],
-                                                          itemName: snapshot
-                                                                  .data[index]
-                                                              ['name'],
-                                                          inStock: inStock,
-                                                          itemPrice: snapshot
-                                                                  .data[index]
-                                                              ['price'],
-                                                          itemCategory: snapshot
-                                                                  .data[index]
-                                                              ['section']);
-                                                    });
+                                                setState(() {
+                                                  showModalBottomSheet(
+                                                      context: context,
+                                                      builder: (BuildContext
+                                                          context) {
+                                                        return EditMenu(
+                                                            inStock: snapshot
+                                                                    .data[index]
+                                                                ['in_stock'],
+                                                            itemId: snapshot
+                                                                    .data[index]
+                                                                ['id'],
+                                                            itemName: snapshot
+                                                                    .data[index]
+                                                                ['name'],
+                                                            itemPrice: snapshot
+                                                                    .data[index]
+                                                                ['price'],
+                                                            itemCategory:
+                                                                snapshot.data[
+                                                                        index][
+                                                                    'section']);
+                                                      });
+                                                });
                                               },
                                               child: Ink(
                                                 child: Container(
@@ -271,10 +281,13 @@ class _MenuPageState extends State<MenuPage> {
                                                     ),
                                                     Container(
                                                       child: InkWell(
-                                                        onTap: () {
-                                                          deleteMenuItem(
-                                                              snapshot.data[
-                                                                  index]['id']);
+                                                        onTap: () async {
+                                                          setState(() {
+                                                            deleteMenuItem(
+                                                                snapshot.data[
+                                                                        index]
+                                                                    ['id']);
+                                                          });
                                                         },
                                                         child: Icon(
                                                             Feather.trash,
@@ -335,14 +348,12 @@ class _MenuPageState extends State<MenuPage> {
                                                         inactiveText: 'No',
                                                         inactiveColor:
                                                             primaryColor,
-                                                        onToggle: (val) async {
+                                                        onToggle: (val) {
                                                           setState(() {
                                                             inStock = val;
-                                                            print(inStock);
                                                           });
-                                                          print(inStock);
 
-                                                          await updateMenu(
+                                                          updateMenu(
                                                             val,
                                                             snapshot.data[index]
                                                                 ['id'],

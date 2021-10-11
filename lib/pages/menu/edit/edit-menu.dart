@@ -6,24 +6,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_icons/flutter_icons.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:komavo_seller/pages/menu/edit/api.dart';
+import 'package:komavo_seller/pages/menu/api.dart';
+import 'package:komavo_seller/pages/menu/menu_page.dart';
+
 import 'package:komavo_seller/utils/buttons.dart';
 import 'package:komavo_seller/utils/variables.dart';
 import 'package:mime/mime.dart';
 import 'package:select_form_field/select_form_field.dart';
 
+import '../add_menu_item.dart';
+
 class EditMenu extends StatefulWidget {
+  final inStock;
   final itemId;
   final itemName;
 
-  final inStock;
   final itemPrice;
   final itemCategory;
 
   const EditMenu({
+    required this.inStock,
     required this.itemId,
     required this.itemName,
-    required this.inStock,
     required this.itemPrice,
     required this.itemCategory,
   });
@@ -33,33 +37,80 @@ class EditMenu extends StatefulWidget {
 }
 
 class _EditMenuState extends State<EditMenu> {
+  bool isComplete = false;
+
+  void showInSnackBar(String value) {
+    // ignore: deprecated_member_use
+    Scaffold.of(context).showSnackBar(
+      new SnackBar(
+        content: new Text(value),
+      ),
+    );
+  }
+
+  void _pushAddMenuItem() {
+    Navigator.push(
+        context, MaterialPageRoute(builder: (context) => AddMenuItem()));
+  }
+
+  updateMenu(bool inStock, itemId, itemName, itemPrice, itemCategory,
+      imageBase64, imageMime) async {
+    var body = jsonEncode(<String, dynamic>{
+      'in_stock': inStock,
+      'item_id': itemId,
+      'name': itemName,
+      'price': itemPrice,
+      'section': itemCategory,
+      'image_mime': imageMime,
+      'image_base64': imageBase64,
+    });
+    final response =
+        await http.patch(Uri.parse(baseURL + '/business/menu-item'),
+            headers: <String, String>{
+              'Content-Type': 'application/json; charset=UTF-8',
+            },
+            body: body);
+    print(body);
+    if (response.statusCode == 200) {
+      final res = jsonDecode(response.body);
+      print(res);
+      fetchMenuItem();
+
+      showInSnackBar("Successfully edited :   ${widget.itemName}");
+
+      Navigator.of(context).push(MaterialPageRoute(
+          builder: (ctx) => MenuPage(
+                onAddMenuItem: _pushAddMenuItem,
+              )));
+
+      // return Album.fromJson(jsonDecode(response.body));
+    } else {
+      showInSnackBar("Something Went Wrong");
+      throw Exception('Failed to update menu item');
+    }
+  }
+
   late TextEditingController nameController;
   late TextEditingController priceController;
-  String? _selectedCategory;
+
   bool isLoading = false;
   String imagePath = "";
 
   final picker = ImagePicker();
-  List<Map<String, dynamic>>? _categories;
-  final _formKey = GlobalKey<FormState>();
 
   fetchCategories() async {
-    var response =
-        await http.get(Uri.parse(baseURL + '/business/menu-section'));
-    setState(() {
-      _categories = (jsonDecode(response.body)["data"] as List)
-          .map((e) => e as Map<String, dynamic>)
-          .toList();
-    });
+    await http.get(Uri.parse(baseURL + '/business/menu-section'));
+
     return true;
   }
 
   @override
   void initState() {
-    super.initState();
-    fetchCategories();
+    fetchMenuItem();
+
     nameController = TextEditingController(text: widget.itemName);
     priceController = TextEditingController(text: widget.itemPrice.toString());
+    super.initState();
   }
 
   sendEditMenuItem() async {
@@ -72,15 +123,16 @@ class _EditMenuState extends State<EditMenu> {
       image64 = base64Encode(File(imagePath).readAsBytesSync());
       imageMime = lookupMimeType(imagePath);
     }
-    var res = await updateMenu(
-      widget.itemId,
+    await updateMenu(
       widget.inStock,
-      '',
-      '',
+      widget.itemId,
       nameController.text,
       priceController.text,
       widget.itemCategory,
+      '',
+      '',
     );
+
     print(widget.inStock.toString());
   }
 
@@ -95,7 +147,7 @@ class _EditMenuState extends State<EditMenu> {
               vertical: 20,
               horizontal: 20,
             ),
-            height: 700,
+            height: 500,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -104,11 +156,24 @@ class _EditMenuState extends State<EditMenu> {
                 ),
                 Container(
                   child: Text(
+                    'Edit Menu Items',
+                    style: TextStyle(
+                      color: primaryColor,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Container(
+                  child: Text(
                     'Name :  ${widget.itemName.toString()}',
                     style: TextStyle(
-                        color: primaryColor,
-                        fontSize: 16,
-                        fontFamily: 'assets/fonts/raleway.ttf'),
+                      color: Colors.white,
+                      fontSize: 16,
+                    ),
                   ),
                 ),
                 SizedBox(
@@ -145,12 +210,19 @@ class _EditMenuState extends State<EditMenu> {
                   height: 20,
                 ),
                 Container(
-                  child: Text(
-                    'Price :  \u{20B9} ${widget.itemPrice.toString()}',
-                    style: TextStyle(
-                      color: Colors.white,
-                    ),
-                  ),
+                  child: isLoading
+                      ? Text(
+                          'Price :  \u{20B9} ${widget.itemPrice.toString()}',
+                          style: TextStyle(
+                            color: Colors.white,
+                          ),
+                        )
+                      : Text(
+                          'Price :  \u{20B9} ${widget.itemPrice.toString()}',
+                          style: TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
                 ),
                 SizedBox(
                   height: 20,
@@ -204,8 +276,17 @@ class _EditMenuState extends State<EditMenu> {
                         child: CustomButton(
                           buttonText: 'Add item',
                           type: 'primary',
-                          callback: () {
-                            sendEditMenuItem();
+                          callback: () async {
+                            setState(() {
+                              isLoading = true;
+                            });
+
+                            await sendEditMenuItem();
+
+                            print(widget.inStock);
+                            setState(() {
+                              isLoading = false;
+                            });
                           },
                           icon: Icon(Feather.check),
                         ),
