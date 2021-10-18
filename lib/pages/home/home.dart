@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:komavo_seller/main.dart';
 import 'package:komavo_seller/utils/shared_preferences.dart';
 import 'package:shimmer/shimmer.dart';
@@ -98,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         itemCount: 1,
                         itemBuilder: (context, index) {
                           return Container(
-                            height: 400,
+                            height: 500.h,
                             decoration: BoxDecoration(
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(30)),
@@ -119,28 +120,34 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                ClipRRect(
-                                    borderRadius: BorderRadius.circular(20),
-                                    child: CachedNetworkImage(
-                                      imageUrl:
-                                          '$s3_prefix${snapshot.data!.storeImage}',
-                                      placeholder: (context, url) {
-                                        return AspectRatio(
-                                          aspectRatio: 16 / 9,
-                                          child: Shimmer.fromColors(
-                                              baseColor: Color(0xffdddddd),
-                                              highlightColor: Color(0xffffffff),
-                                              child: Container(
-                                                height: double.infinity,
-                                                width: double.infinity,
-                                                decoration: BoxDecoration(
-                                                    color: Color(0xffdddddd)),
-                                              )),
-                                        );
-                                      },
-                                    )),
+                                Container(
+                                  width: 400.w,
+                                  height: 200.h,
+                                  child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(20),
+                                      child: CachedNetworkImage(
+                                        imageUrl:
+                                            '$s3_prefix${snapshot.data!.storeImage}',
+                                        fit: BoxFit.cover,
+                                        placeholder: (context, url) {
+                                          return AspectRatio(
+                                            aspectRatio: 16 / 9,
+                                            child: Shimmer.fromColors(
+                                                baseColor: Color(0xffdddddd),
+                                                highlightColor:
+                                                    Color(0xffffffff),
+                                                child: Container(
+                                                  height: double.infinity,
+                                                  width: double.infinity,
+                                                  decoration: BoxDecoration(
+                                                      color: Color(0xffdddddd)),
+                                                )),
+                                          );
+                                        },
+                                      )),
+                                ),
                                 SizedBox(
-                                  height: 20,
+                                  height: 20.h,
                                 ),
                                 Container(
                                   width: double.infinity,
@@ -148,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     snapshot.data!.storeName,
                                     textAlign: TextAlign.left,
                                     style: TextStyle(
-                                        fontSize: 30,
+                                        fontSize: 30.sp,
                                         fontWeight: FontWeight.bold,
                                         color: Color(0xff666666)),
                                   ),

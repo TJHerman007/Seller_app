@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:new_version/new_version.dart';
 
 import 'package:splashscreen/splashscreen.dart';
 import 'utils/variables.dart';
@@ -77,6 +79,7 @@ class _MyAppState extends State<MyApp> {
     });
     checkVerificationStatus();
     updateDeviceToken();
+    _checkVersion();
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       RemoteNotification notification = message.notification;
       AndroidNotification android = message.notification?.android;
@@ -106,6 +109,30 @@ class _MyAppState extends State<MyApp> {
         }
       });
     });
+  }
+
+  void _checkVersion() async {
+    final newVersion = NewVersion(
+      androidId: "com.snapchat.android",
+    );
+    final status = await newVersion.getVersionStatus();
+    newVersion.showUpdateDialog(
+      context: context,
+      versionStatus: status,
+      dialogTitle: "UPDATE!!!",
+      dismissButtonText: "Skip",
+      dialogText: "Please update the app from " +
+          "${status.localVersion}" +
+          " to " +
+          "${status.storeVersion}",
+      dismissAction: () {
+        SystemNavigator.pop();
+      },
+      updateButtonText: "Lets update",
+    );
+
+    print("DEVICE : " + status.localVersion);
+    print("STORE : " + status.storeVersion);
   }
 
   checkVerificationStatus() async {

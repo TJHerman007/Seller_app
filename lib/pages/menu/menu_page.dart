@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:komavo_seller/pages/home/api.dart';
 import 'package:komavo_seller/pages/menu/edit/edit-menu.dart';
@@ -152,9 +153,7 @@ class _MenuPageState extends State<MenuPage> {
                                   return Container(
                                     margin: EdgeInsets.only(bottom: 15),
                                     padding: EdgeInsets.symmetric(
-                                      horizontal: 5,
-                                      vertical: 10,
-                                    ),
+                                        horizontal: 5, vertical: 10),
                                     decoration: BoxDecoration(
                                       borderRadius:
                                           BorderRadius.all(Radius.circular(10)),
@@ -413,30 +412,3 @@ class _MenuPageState extends State<MenuPage> {
     }
   }
 }
-
-// class MenuSectionBadge extends StatelessWidget {
-//   final badgeText;
-
-//   MenuSectionBadge({Key? key, required this.badgeText}) : super(key: key);
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//         margin: EdgeInsets.only(top: 5),
-//         padding: EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-//         decoration: BoxDecoration(
-//             borderRadius: BorderRadius.all(Radius.circular(10)),
-//             color: primaryColor),
-//         child: Text(
-//           badgeText,
-//           style: TextStyle(color: Colors.white),
-//         ));
-//   }
-// }
-
-// class Stock extends StatelessWidget {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container();
-//   }
-// }

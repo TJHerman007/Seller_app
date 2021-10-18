@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 // ignore: import_of_legacy_library_into_null_safe
 import 'package:flutter_icons/flutter_icons.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:komavo_seller/utils/buttons.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import './api.dart';
@@ -71,11 +72,11 @@ class _LoginScreenState extends State<LoginScreen> {
           alignment: Alignment.center,
           child: Column(
             children: [
-              SizedBox(height: 100),
+              SizedBox(height: 100.h),
               Container(
                   child: Image.asset('assets/images/komavo_secondary.png',
-                      width: 300)),
-              SizedBox(height: 30),
+                      width: 300.w)),
+              SizedBox(height: 30.h),
               Container(
                 child: (_otpSent
                     ? VerifyOtp(verifyOTP: _verifyOTP)
@@ -114,7 +115,7 @@ class CollectOtp extends StatelessWidget {
                     child: TextFormField(
                   controller: phoneNumberController,
                   style: TextStyle(
-                      fontSize: 30,
+                      fontSize: 30.sp,
                       color: Color(0xff666666),
                       letterSpacing: 3,
                       fontFamily: 'Arial'),
@@ -128,20 +129,20 @@ class CollectOtp extends StatelessWidget {
                       padding: const EdgeInsets.all(10.0),
                       child: Image.asset(
                         'assets/images/india_flag.png',
-                        width: 20,
-                        height: 20,
+                        width: 20.w,
+                        height: 20.h,
                         fit: BoxFit.fill,
                       ),
                     ),
                     prefixText: '+91   ',
                     prefixStyle: TextStyle(
                         color: Color(0xff999999),
-                        fontSize: 20,
+                        fontSize: 20.sp,
                         fontFamily: 'Arial'),
                     // icon: Image.asset(name),
                     hintText: 'Phone Number',
                     hintStyle:
-                        TextStyle(fontSize: 20, color: Color(0xffaaaaaa)),
+                        TextStyle(fontSize: 20.sp, color: Color(0xffaaaaaa)),
                     contentPadding: EdgeInsets.all(10),
                     border: InputBorder.none,
                   ),
@@ -154,13 +155,14 @@ class CollectOtp extends StatelessWidget {
           textDirection: TextDirection.rtl,
           child: ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                   primary: Colors.white,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20))),
               onPressed: () => update(phoneNumberController.text),
               label: Text('Send OTP',
-                  style: TextStyle(color: Color(0xff666666), fontSize: 20)),
+                  style: TextStyle(color: Color(0xff666666), fontSize: 20.sp)),
               icon: Icon(
                 Icons.navigate_before_rounded,
                 color: primaryColor,
@@ -180,7 +182,7 @@ class VerifyOtp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(children: [
-      SizedBox(height: 30),
+      SizedBox(height: 30.h),
       Container(
           width: double.infinity,
           child: Center(
@@ -189,7 +191,7 @@ class VerifyOtp extends StatelessWidget {
               width: MediaQuery.of(context).size.width,
               fieldWidth: 50,
               style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 20.sp,
                   color: Color(0xff666666),
                   fontWeight: FontWeight.bold),
               textFieldAlignment: MainAxisAlignment.spaceEvenly,
@@ -201,12 +203,12 @@ class VerifyOtp extends StatelessWidget {
               onCompleted: (otp) => verifyOTP(otp),
             ),
           )),
-      SizedBox(height: 30),
+      SizedBox(height: 30.h),
       Center(
         child: Text('Please enter the OTP',
             style: TextStyle(
                 color: Colors.white,
-                fontSize: 20,
+                fontSize: 20.sp,
                 fontWeight: FontWeight.bold)),
       )
     ]);

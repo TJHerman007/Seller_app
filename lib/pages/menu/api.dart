@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../utils/shared_preferences.dart';
 import '../../utils/api.dart';
+import './menu_model.dart';
 
 createMenuItem(
     imageBase64, imageMIME, itemName, itemPrice, itemCategory) async {
@@ -49,4 +50,25 @@ Future<List<dynamic>> fetchMenuItem() async {
   //   throw Exception('Failed to load self details');
   // }
   return json.decode(response.body)['data'];
+}
+
+class MenuApi {
+  static Future<List<Data>> getMenu(String query) async {
+    var userId = await MySharedPreferences.instance.getStringValue('id');
+    final url = Uri.parse(baseURL + '/business/menu/$userId');
+    final response = await http.get(url);
+    if (response.statusCode == 200) {
+      final List menu = json.decode(response.body)['data'];
+
+      return menu.map((json) => Data.fromJson(json)).where((data) {
+        final catLower = data.section.toLowerCase();
+        final titleLower = data.name.toLowerCase();
+        final searchLower = query.toLowerCase();
+        return titleLower.contains(searchLower) ||
+            catLower.contains(searchLower);
+      }).toList();
+    } else {
+      throw Exception();
+    }
+  }
 }

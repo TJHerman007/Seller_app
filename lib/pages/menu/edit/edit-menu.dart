@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:flutter_icons/flutter_icons.dart';
@@ -147,7 +148,7 @@ class _EditMenuState extends State<EditMenu> {
               vertical: 20,
               horizontal: 20,
             ),
-            height: 500,
+            height: 500.h,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
